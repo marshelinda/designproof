@@ -1,0 +1,10 @@
+{
+  "name": "DesignProof AI — Design Request & Approval",
+  "short_name": "DesignProof",
+  "description": "AI-Powered Design Request, Brief Builder & Multi-Platform Approval System",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF9F5",
+  "theme_color": "#F26A38",
+  "orientation": "portrait-primary"
+}

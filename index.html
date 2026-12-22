@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesignProof AI — Design Request & Approval System</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#F26A38" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFF9F5] text-[#292929] ambient-mesh">
+
+  <!-- Top Navbar Container -->
+  <header id="navbar-root" class="sticky top-3 z-30 px-3 sm:px-6 lg:px-8"></header>
+
+  <!-- Main Workspace -->
+  <main id="app-view-container" class="flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-6 max-w-[1440px] w-full mx-auto"></main>
+
+  <!-- Modals & Toasts -->
+  <div id="modal-root"></div>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-full pointer-events-none"></div>
+
+  <!-- EmailJS SDK & Konfigurasi Notifikasi Email -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    emailjs.init("hApnuBXFJDlfIgJBm");
+
+    window.sendEmailNotif = function ({ to_email, to_name, subject, message }) {
+      emailjs.send("service_a1mozm1", "template_z03mtyt", {
+        to_email,
+        to_name,
+        subject,
+        message
+      })
+      .then(() => console.log("Email notifikasi terkirim ke", to_email))
+      .catch((err) => console.error("Gagal kirim email:", err.status, err.text || err));
+    };
+  </script>
+
+  <!-- Entry Point Modular JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
